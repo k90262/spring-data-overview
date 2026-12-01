@@ -1,6 +1,8 @@
 package com.pluralsight.spring_data_overview.repository;
 
 import com.pluralsight.spring_data_overview.entity.Flight;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.PagingAndSortingRepository;
 
@@ -20,4 +22,6 @@ public interface FlightRepository
 
   // Equals: SELECT * FROM flight WHERE upper(origin) = upper(?)
   List<Flight> findByOriginIgnoreCase(String origin);
+
+  Page<Flight> findByOrigin(String origin, Pageable pageRequest);
 }
