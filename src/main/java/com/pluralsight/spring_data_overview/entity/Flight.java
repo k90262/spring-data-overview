@@ -1,9 +1,14 @@
 package com.pluralsight.spring_data_overview.entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
 import java.time.LocalDateTime;
 
+@Entity
 public class Flight {
-  private String id;
+  @Id @GeneratedValue private Long id;
   private String origin;
   private String destination;
   private LocalDateTime scheduledAt;
@@ -16,11 +21,11 @@ public class Flight {
     this.origin = origin;
   }
 
-  public String getId() {
+  public Long getId() {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(Long id) {
     this.id = id;
   }
 

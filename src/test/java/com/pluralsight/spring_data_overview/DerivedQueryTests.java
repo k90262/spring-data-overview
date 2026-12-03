@@ -2,22 +2,21 @@ package com.pluralsight.spring_data_overview;
 
 import com.pluralsight.spring_data_overview.entity.Flight;
 import com.pluralsight.spring_data_overview.repository.FlightRepository;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.data.mongodb.test.autoconfigure.DataMongoTest;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@DataMongoTest
+@DataJpaTest
 public class DerivedQueryTests {
   @Autowired private FlightRepository flightRepository;
 
-  @AfterEach
+  @BeforeEach
   public void setUp() {
     flightRepository.deleteAll();
   }

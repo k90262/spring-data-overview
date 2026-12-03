@@ -2,29 +2,27 @@ package com.pluralsight.spring_data_overview;
 
 import com.pluralsight.spring_data_overview.entity.Flight;
 import com.pluralsight.spring_data_overview.repository.FlightRepository;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.data.mongodb.test.autoconfigure.DataMongoTest;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
 import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
 import java.util.Iterator;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.data.domain.Sort.Direction.DESC;
 
-@DataMongoTest
+@DataJpaTest
 public class PagingAndSortingTests {
 
   @Autowired private FlightRepository flightRepository;
 
-  @AfterEach
+  @BeforeEach
   public void setup() {
     flightRepository.deleteAll();
   }
@@ -47,7 +45,7 @@ public class PagingAndSortingTests {
 
   @Test
   void shouldSortFlightsByDestinationAndThenScheduled() {
-    final LocalDateTime now = LocalDateTime.now().truncatedTo(ChronoUnit.MILLIS);;
+    final LocalDateTime now = LocalDateTime.now();
     final Flight paris1 = createFlight("Paris", now);
     final Flight paris2 = createFlight("Paris", now.plusHours(2));
     final Flight paris3 = createFlight("Paris", now.minusHours(1));
